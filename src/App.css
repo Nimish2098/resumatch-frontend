@@ -17,6 +17,13 @@
   --soft-line: #f3f4f6;
   --text: #4b5563;
   --label: #6b7280;
+  --page-grid-size: 48px 48px;
+  --page-grid-light:
+    linear-gradient(rgba(43, 87, 72, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 87, 72, 0.055) 1px, transparent 1px);
+  --page-grid-dark:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
 }
 
 /* ---------- Base ---------- */
@@ -30,7 +37,9 @@
 .content-area {
   flex: 1;
   padding: 0;
-  background: #fff;
+  background-color: #fff;
+  background-image: var(--page-grid-light);
+  background-size: var(--page-grid-size);
   color: var(--ink);
   width: 100%;
 
@@ -297,7 +306,9 @@ small { color: #dc2626; font-size: 0.8rem; }
 .authenticated-shell,
 .authenticated-shell .content-area {
   min-height: 100vh;
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image: var(--page-grid-light);
+  background-size: var(--page-grid-size);
 }
 
 .authenticated-shell .page-shell {
@@ -1045,7 +1056,10 @@ small { color: #dc2626; font-size: 0.8rem; }
   background:
     radial-gradient(ellipse at 10% 12%, rgba(221, 234, 224, 0.65), transparent 34rem),
     radial-gradient(ellipse at 92% 84%, rgba(222, 232, 220, 0.64), transparent 32rem),
+    linear-gradient(rgba(43, 87, 72, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 87, 72, 0.055) 1px, transparent 1px),
     #f7f9f7;
+  background-size: auto, auto, var(--page-grid-size), var(--page-grid-size), auto;
   color: #273338;
   font-family: Manrope, "Helvetica Neue", Arial, sans-serif;
 }
