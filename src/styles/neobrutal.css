@@ -1,0 +1,48 @@
+.neo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #1a2421;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.neo-utility,
+.neo-secondary {
+  background: #fff;
+  color: #1a2421;
+  box-shadow: 4px 4px 0 #234d39;
+}
+
+.neo-utility {
+  box-shadow: 3px 3px 0 #234d39;
+}
+
+.neo-primary {
+  background: #234d39;
+  color: #fff;
+  box-shadow: 4px 4px 0 #1a2421;
+}
+
+.neo-utility:hover:not(:disabled),
+.neo-secondary:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #234d39;
+}
+
+.neo-primary:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #1a2421;
+}
+
+.neo-button:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.neo-button:focus-visible {
+  outline: 3px solid #568c6e;
+  outline-offset: 4px;
+}
