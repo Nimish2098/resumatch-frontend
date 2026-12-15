@@ -316,17 +316,10 @@ body:has(.ra-page) .content-area {
   gap: 9px;
   width: 100%;
   padding: 13px 18px;
-  border: 1px solid var(--ra-accent);
-  border-radius: 8px;
-  background: var(--ra-accent);
-  color: #fff;
   font-size: 0.86rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: background 0.16s, border-color 0.16s, opacity 0.16s;
 }
 
-.ra-analyze:hover:not(:disabled) { border-color: var(--ra-accent-dark); background: var(--ra-accent-dark); }
 .ra-analyze:disabled { opacity: 0.48; cursor: not-allowed; }
 
 .ra-results { display: flex; flex-direction: column; gap: 18px; min-width: 0; }

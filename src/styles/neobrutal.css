@@ -1,3 +1,23 @@
+.neo-brand,
+.resumatch-landing .neo-brand {
+  color: #1a2421;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #b8d5c3;
+  white-space: nowrap;
+}
+
+.public-header {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px clamp(16px, 3vw, 32px);
+}
+
 .neo-button {
   display: inline-flex;
   align-items: center;

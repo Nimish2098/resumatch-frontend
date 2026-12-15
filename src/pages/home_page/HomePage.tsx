@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   IconArrowRight,
-  IconChartHistogram,
   IconChevronDown,
   IconUpload,
 } from '@tabler/icons-react'
@@ -33,31 +32,27 @@ export default function HomePage() {
 
   return (
     <div className="resumatch-landing">
-      <header className="landing-header">
-        <a className="landing-brand" href="/" aria-label="ResuMatch home">
-          <span className="landing-brand-icon"><IconChartHistogram size={21} /></span>
-          <span>ResuMatch</span>
-        </a>
-        <nav className="landing-nav" aria-label="Primary navigation">
-          <a href="#features">Features</a>
-          <a href="#workflow">Workflow</a>
-          <button type="button" onClick={() => navigate('/auth')}>Dashboard</button>
-        </nav>
-        <div className="landing-nav-actions">
-          <button type="button" className="landing-sign-in" onClick={() => navigate('/auth')}>Sign in</button>
-          <button type="button" className="landing-primary landing-primary-small" onClick={startAnalysis}>Analyze Resume</button>
-        </div>
-      </header>
-
       <main>
         <section className="landing-hero">
+          <div className="landing-utility">
+            <a className="neo-brand" href="/" aria-label="ResuMatch home">
+              ResuMatch
+            </a>
+            <nav className="landing-nav" aria-label="Primary navigation">
+              <a className="neo-button neo-utility" href="#features">Features</a>
+              <a className="neo-button neo-utility" href="#workflow">Workflow</a>
+              <button type="button" className="neo-button neo-utility" onClick={() => navigate('/auth')}>Dashboard</button>
+              <button type="button" className="neo-button neo-utility" onClick={() => navigate('/auth')}>Sign in</button>
+              <button type="button" className="neo-button neo-primary landing-primary-small" onClick={startAnalysis}>Analyze Resume</button>
+            </nav>
+          </div>
           <div className="landing-hero-copy">
             <div className="landing-eyebrow"><span /> AI Resume Scoring & Job Tracker</div>
             <h1>Know your resume score before you apply.</h1>
             <p>Upload your resume to get an instant ATS compatibility score, project impact breakdown, and keyword gap check—paired with a focused application tracker.</p>
             <div className="landing-hero-actions">
-              <button type="button" className="landing-primary" onClick={startAnalysis}><IconUpload size={19} /> Upload & Analyze Resume</button>
-              <button type="button" className="landing-secondary" onClick={() => navigate('/auth')}>Explore Dashboard <IconArrowRight size={17} /></button>
+              <button type="button" className="landing-primary neo-button neo-primary" onClick={startAnalysis}><IconUpload size={19} /> Upload & Analyze Resume</button>
+              <button type="button" className="landing-secondary neo-button neo-secondary" onClick={() => navigate('/auth')}>Explore Dashboard <IconArrowRight size={17} /></button>
             </div>
             <div className="landing-stats">
               <div><strong>94%</strong><span>ATS parse accuracy</span></div>
@@ -65,16 +60,7 @@ export default function HomePage() {
               <div><strong>3.2x</strong><span>Interview callback lift</span></div>
             </div>
           </div>
-
         </section>
-
-        <div className="landing-marquee" aria-hidden="true">
-          <div className="landing-marquee-track">
-            {[0, 1].map((copy) => (
-              <span key={copy}><b>RESUMATCH ·</b> ATS COMPATIBILITY ENGINE · PROJECT IMPACT SCORING · APPLICATION TRACKER · </span>
-            ))}
-          </div>
-        </div>
 
         <section className="landing-features" id="features">
           <div className="landing-section-heading">
@@ -99,7 +85,7 @@ export default function HomePage() {
             <div className="landing-eyebrow"><span /> How It Moves</div>
             <h2>From raw draft to interview-ready in three steps.</h2>
             <p>Move from structural parsing to targeted keyword refinement and live application tracking.</p>
-            <button type="button" className="landing-primary" onClick={startAnalysis}>Start First Analysis <IconArrowRight size={17} /></button>
+            <button type="button" className="landing-primary neo-button neo-primary" onClick={startAnalysis}>Start First Analysis <IconArrowRight size={17} /></button>
           </div>
           <div className="landing-workflow-list">
             <span className="landing-paper-clip" aria-hidden="true" />
@@ -129,12 +115,12 @@ export default function HomePage() {
 
         <section className="landing-cta">
           <div><h2>Ready to see how your resume scores?</h2><p>Run your first analysis in seconds or jump straight into your application dashboard.</p></div>
-          <div><button type="button" className="landing-cta-primary" onClick={startAnalysis}>Analyze a Resume</button><button type="button" className="landing-cta-secondary" onClick={() => navigate('/auth')}>Go to Dashboard</button></div>
+          <div><button type="button" className="landing-cta-primary neo-button neo-primary" onClick={startAnalysis}>Analyze a Resume</button><button type="button" className="landing-cta-secondary neo-button neo-secondary" onClick={() => navigate('/auth')}>Go to Dashboard</button></div>
         </section>
       </main>
 
       <footer className="landing-footer">
-        <div><span className="landing-footer-dot" /> ResuMatch — Resume Analysis & Application Intelligence</div>
+        <div>ResuMatch — Resume Analysis & Application Intelligence</div>
         <nav aria-label="Footer navigation">
           <button type="button" onClick={() => navigate('/auth')}>Dashboard</button>
           <button type="button" onClick={startAnalysis}>Upload</button>

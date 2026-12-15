@@ -19,6 +19,8 @@
   padding: 0 clamp(20px, 5vw, 72px);
   border: 0;
   background: #f7fafc;
+  background-image: var(--page-grid-light);
+  background-size: var(--page-grid-size);
   color: var(--ah-text);
 }
 
@@ -28,7 +30,8 @@ body:has(.ah-page) .app-shell,
 body:has(.ah-page) .authenticated-shell,
 body:has(.ah-page) .content-area {
   background: #f7fafc;
-  background-image: none;
+  background-image: var(--page-grid-light);
+  background-size: var(--page-grid-size);
 }
 
 .ah-page :focus-visible {

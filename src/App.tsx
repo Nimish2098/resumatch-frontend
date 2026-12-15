@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes, useMatch } from 'react-router-dom'
 import { useAuth } from './hooks/useAuth'
 import AuthenticatedHeader from './components/AuthenticatedHeader'
 import HomePage from './pages/home_page/HomePage'
@@ -9,6 +9,19 @@ import ResumeAnalysisPage from './pages/ResumeAnalysisPage'
 import AnalysisHistoryPage from './pages/AnalysisHistoryPage'
 import type { AnalysisResult } from './types'
 import './App.css'
+import './styles/neobrutal.css'
+
+function PublicHeader() {
+  const isAuth = useMatch('/auth')
+  const isAnalysis = useMatch('/analysis')
+  if (!isAuth && !isAnalysis) return null
+
+  return (
+    <header className="public-header">
+      <Link className="neo-brand" to="/" aria-label="ResuMatch home">ResuMatch</Link>
+    </header>
+  )
+}
 
 function App() {
   const { token, user, errorMessage, login, logout } = useAuth()
@@ -22,7 +35,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className={token ? 'app-shell authenticated-shell' : 'app-shell'}>
-        {token ? <AuthenticatedHeader user={user} onLogout={handleLogout} /> : null}
+        {token ? <AuthenticatedHeader user={user} onLogout={handleLogout} /> : <PublicHeader />}
 
         <main className="content-area">
           {errorMessage ? <div className="inline-banner">{errorMessage}</div> : null}

@@ -201,7 +201,7 @@ export default function ResumeAnalysisPage({ onResult, initialResult, token }: R
 
           {error ? <div className="ra-error" role="alert">{error}</div> : null}
 
-          <button type="button" className="ra-analyze" onClick={() => void handleAnalyze()} disabled={loading || !file}>
+          <button type="button" className="ra-analyze neo-button neo-primary" onClick={() => void handleAnalyze()} disabled={loading || !file}>
             {loading ? 'Analyzing…' : 'Analyze resume'} <span aria-hidden="true">↗</span>
           </button>
         </section>
@@ -217,7 +217,7 @@ export default function ResumeAnalysisPage({ onResult, initialResult, token }: R
                     <h3>Register for saved reports</h3>
                     <p>Create an account to keep your analysis history and access career-management tools.</p>
                   </div>
-                  <button type="button" className="ra-analyze" onClick={() => navigate('/auth')}>Create account</button>
+                  <button type="button" className="ra-analyze neo-button neo-primary" onClick={() => navigate('/auth')}>Create account</button>
                 </section>
               ) : null}
             </>

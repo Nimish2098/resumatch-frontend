@@ -44,14 +44,13 @@ export default function AuthenticatedHeader({ user, onLogout }: AuthenticatedHea
 
   return (
     <header className="ah">
-      <NavLink className="ah-brand" to="/home" aria-label="ResuMatch home">
-        <span className="ah-dot" />
-        <span>RESUMATCH</span>
+      <NavLink className="neo-brand" to="/home" aria-label="ResuMatch home">
+        ResuMatch
       </NavLink>
 
       <nav className="ah-nav" aria-label="Main navigation">
         {navItems.map((item) => (
-          <NavLink key={item.to} to={item.to} end className={({ isActive }) => (isActive ? 'ah-link is-active' : 'ah-link')}>
+          <NavLink key={item.to} to={item.to} end className={({ isActive }) => (isActive ? 'ah-link neo-button neo-utility is-active' : 'ah-link neo-button neo-utility')}>
             {item.label}
           </NavLink>
         ))}
@@ -60,7 +59,7 @@ export default function AuthenticatedHeader({ user, onLogout }: AuthenticatedHea
       <div className="ah-user" ref={menuRef}>
         <button
           type="button"
-          className="ah-user-btn"
+          className="ah-user-btn neo-button neo-utility"
           aria-haspopup="menu"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
@@ -82,7 +81,7 @@ export default function AuthenticatedHeader({ user, onLogout }: AuthenticatedHea
             <button
               type="button"
               role="menuitem"
-              className="ah-signout"
+              className="ah-signout neo-button neo-primary"
               onClick={() => { setOpen(false); onLogout() }}
             >
               Sign out <span aria-hidden="true">→</span>

@@ -122,7 +122,7 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
             {errors.password ? <small>{errors.password}</small> : null}
           </label>
 
-          <button type="submit" className="primary-button auth-submit">
+          <button type="submit" className="auth-submit neo-button neo-primary">
             {isRegistering ? 'Create Account' : 'Sign In'}
           </button>
         </form>
