@@ -63,7 +63,7 @@ export default function AnalysisHistoryPage({ token }: AnalysisHistoryPageProps)
           <p className="ah-status"><span aria-hidden="true" /> SAVED REPORTS</p>
           <h2>Analysis history</h2>
         </div>
-        <button type="button" className="ah-btn" onClick={() => void loadHistory()} disabled={loading}>
+        <button type="button" className="ah-btn neo-button neo-utility" onClick={() => void loadHistory()} disabled={loading}>
           Refresh
         </button>
       </header>
@@ -95,8 +95,8 @@ export default function AnalysisHistoryPage({ token }: AnalysisHistoryPageProps)
                   <td>{formatDate(report.createdAt)}</td>
                   <td>
                     <div className="ah-actions">
-                      <button type="button" className="ah-btn" onClick={() => report.id !== null && void openReport(report.id)}>Open</button>
-                      <button type="button" className="ah-btn ah-btn-danger" onClick={() => report.id !== null && void deleteReport(report.id)}>Delete</button>
+                      <button type="button" className="ah-btn neo-button neo-utility" onClick={() => report.id !== null && void openReport(report.id)}>Open</button>
+                      <button type="button" className="ah-btn ah-btn-danger neo-button neo-utility" onClick={() => report.id !== null && void deleteReport(report.id)}>Delete</button>
                     </div>
                   </td>
                 </tr>
@@ -113,7 +113,7 @@ export default function AnalysisHistoryPage({ token }: AnalysisHistoryPageProps)
               <p className="ah-label">REPORT DETAIL</p>
               <h3>{selectedReport.originalFilename} · <b>{selectedReport.overallScore}%</b></h3>
             </div>
-            <button type="button" className="ah-btn" onClick={() => setSelectedReport(null)}>Close</button>
+            <button type="button" className="ah-btn neo-button neo-utility" onClick={() => setSelectedReport(null)}>Close</button>
           </div>
 
           <div className="ah-section">

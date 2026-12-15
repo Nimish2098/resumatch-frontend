@@ -32,7 +32,9 @@ body:has(.db-page),
 body:has(.db-page) .app-shell,
 body:has(.db-page) .authenticated-shell,
 body:has(.db-page) .content-area {
-  background: #111;
+  background-color: #111;
+  background-image: var(--page-grid-dark);
+  background-size: var(--page-grid-size);
 }
 
 .db-page :focus-visible {

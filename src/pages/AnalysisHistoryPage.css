@@ -1,17 +1,14 @@
 /* =========================================================
    Analysis history page (.ah-*)
-   Same full-page dark style as the analysis page.
-   To go black and white, set --ah-accent to #fff.
    ========================================================= */
 
 .page-shell.ah-page,
 .authenticated-shell .page-shell.ah-page {
-  --ah-accent: #ff5a36;
-  --ah-accent-soft: #ff8e76;
-  --ah-text: #fff;
-  --ah-body: #e6e3de;
-  --ah-muted: #c6c3bd;
-  --ah-line: rgba(255, 255, 255, 0.26);
+  --ah-accent: #2a7a7b;
+  --ah-text: #1b2a3a;
+  --ah-body: #405468;
+  --ah-muted: #637286;
+  --ah-line: #cbd8e3;
   --ah-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   display: block;
@@ -21,16 +18,17 @@
   margin: 0;
   padding: 0 clamp(20px, 5vw, 72px);
   border: 0;
-  background: transparent;
+  background: #f7fafc;
   color: var(--ah-text);
 }
 
-/* Dark background across the whole page */
+/* Match the dashboard's page background. */
 body:has(.ah-page),
 body:has(.ah-page) .app-shell,
 body:has(.ah-page) .authenticated-shell,
 body:has(.ah-page) .content-area {
-  background: #111;
+  background: #f7fafc;
+  background-image: none;
 }
 
 .ah-page :focus-visible {
@@ -71,7 +69,7 @@ body:has(.ah-page) .content-area {
   height: 8px;
   border-radius: 50%;
   background: var(--ah-accent);
-  box-shadow: 0 0 0 5px rgba(255, 90, 54, 0.16);
+  box-shadow: 0 0 0 5px rgba(42, 122, 123, 0.14);
 }
 
 .ah-header h2 {
@@ -87,31 +85,24 @@ body:has(.ah-page) .content-area {
 /* ---------- Buttons ---------- */
 .ah-btn {
   padding: 9px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--ah-text);
   font-family: var(--ah-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.ah-btn:hover:not(:disabled) { border-color: var(--ah-accent); background: var(--ah-accent); color: #111; }
 .ah-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.ah-btn-danger { border-color: transparent; color: var(--ah-accent-soft); }
-.ah-btn-danger:hover:not(:disabled) { border-color: var(--ah-accent); background: transparent; color: var(--ah-accent); }
+.ah-btn.ah-btn-danger { color: #a23c32; }
+.ah-btn.ah-btn-danger:hover:not(:disabled) { background: #fff1ef; color: #842d25; }
 
 /* ---------- States ---------- */
 .ah-error {
   margin-top: 24px;
   padding: 12px 16px;
   border-left: 3px solid var(--ah-accent);
-  background: rgba(255, 90, 54, 0.1);
-  color: #ffd9d0;
+  background: #eaf3f3;
+  color: #274c58;
   font-size: 0.9rem;
 }
 
@@ -149,13 +140,13 @@ body:has(.ah-page) .content-area {
 
 .ah-table td {
   padding: 18px 12px 18px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e5ebef;
   color: var(--ah-body);
   vertical-align: middle;
 }
 
 .ah-table tbody tr:last-child td { border-bottom: 0; }
-.ah-table tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+.ah-table tbody tr:hover { background: #f1f7f6; }
 
 .ah-file { color: var(--ah-text); font-weight: 600; word-break: break-word; }
 
@@ -208,7 +199,7 @@ body:has(.ah-page) .content-area {
   grid-template-columns: minmax(150px, 0.4fr) minmax(0, 1.6fr);
   gap: 12px 32px;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid #e5ebef;
 }
 
 .ah-section h4 {
@@ -227,7 +218,7 @@ body:has(.ah-page) .content-area {
 
 .ah-entry { padding: 0 0 18px; }
 .ah-entry:last-child { padding-bottom: 0; }
-.ah-entry + .ah-entry { padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.ah-entry + .ah-entry { padding-top: 18px; border-top: 1px solid #e5ebef; }
 
 /* ---------- Responsive + motion ---------- */
 @media (max-width: 700px) {
@@ -235,8 +226,4 @@ body:has(.ah-page) .content-area {
   .ah-detail-head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .ah-header { padding: 20px 0; }
   .ah-section { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ah-btn { transition: none; }
 }
